@@ -1,0 +1,227 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #1a1a1a;
+  --surface: #242424;
+  --border: #333;
+  --accent: #e8c07a;
+  --text: #e8e8e8;
+  --text-muted: #888;
+  --max-width: 680px;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+  min-height: 100vh;
+}
+
+/* ===== HEADER ===== */
+.site-header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.site-header a { text-decoration: none; color: inherit; }
+
+.header-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.header-sub {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.back-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  background: var(--border);
+  border-radius: 6px;
+  font-size: 13px;
+  cursor: pointer;
+  border: none;
+  color: var(--text);
+  text-decoration: none;
+  transition: background .2s;
+}
+.back-btn:hover { background: #444; }
+
+/* ===== TOP PAGE ===== */
+.top-page {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+.hero {
+  text-align: center;
+  margin-bottom: 48px;
+}
+.hero h1 {
+  font-size: 32px;
+  font-weight: 900;
+  color: var(--accent);
+  line-height: 1.2;
+}
+.hero p {
+  font-size: 14px;
+  color: var(--text-muted);
+  margin-top: 8px;
+}
+
+.episode-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.episode-card {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+  text-decoration: none;
+  color: inherit;
+  transition: border-color .2s, transform .15s;
+  cursor: pointer;
+}
+.episode-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.ep-number {
+  font-size: 28px;
+  font-weight: 900;
+  color: var(--accent);
+  min-width: 60px;
+  text-align: center;
+}
+
+.ep-info h3 {
+  font-size: 16px;
+  font-weight: 700;
+}
+.ep-info p {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+.ep-arrow {
+  margin-left: auto;
+  color: var(--text-muted);
+  font-size: 20px;
+}
+
+.coming-soon {
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+/* ===== READER PAGE ===== */
+.reader-page {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 0 80px;
+}
+
+.reader-ep-title {
+  text-align: center;
+  padding: 24px 20px 16px;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.pages-container {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.manga-page {
+  width: 100%;
+  display: block;
+  background: #111;
+}
+
+.manga-page img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* progress bar */
+.progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  background: var(--accent);
+  transition: width .1s;
+  z-index: 200;
+}
+
+/* bottom nav */
+.reader-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(26,26,26,.95);
+  border-top: 1px solid var(--border);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 20px;
+  z-index: 100;
+}
+
+.nav-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  font-size: 13px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: border-color .2s;
+}
+.nav-btn:hover { border-color: var(--accent); }
+.nav-btn:disabled, .nav-btn.disabled {
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+.nav-page-count {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 480px) {
+  .hero h1 { font-size: 26px; }
+  .ep-number { font-size: 22px; min-width: 44px; }
+}

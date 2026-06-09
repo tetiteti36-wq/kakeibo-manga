@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ソシラとラックス — 家計漫画</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- TOP PAGE -->
+<div id="view-top">
+  <header class="site-header">
+    <div>
+      <div class="header-title">ソシラとラックス</div>
+      <div class="header-sub">家計漫画</div>
+    </div>
+  </header>
+
+  <main class="top-page">
+    <div class="hero">
+      <h1>ソシラとラックス</h1>
+      <p>家計と暮らしの漫画</p>
+    </div>
+
+    <div class="episode-list" id="episode-list">
+      <!-- JSで生成 -->
+    </div>
+  </main>
+</div>
+
+<!-- READER PAGE -->
+<div id="view-reader" style="display:none">
+  <div class="progress-bar" id="progress-bar"></div>
+
+  <header class="site-header">
+    <button class="back-btn" onclick="showTop()">← 一覧へ</button>
+    <div>
+      <div class="header-title" id="reader-ep-label">第1話</div>
+      <div class="header-sub" id="reader-ep-sub"></div>
+    </div>
+  </header>
+
+  <main class="reader-page">
+    <div class="pages-container" id="pages-container"></div>
+  </main>
+
+  <nav class="reader-nav">
+    <button class="nav-btn" id="btn-prev" onclick="changeEpisode(-1)">← 前の話</button>
+    <span class="nav-page-count" id="page-count"></span>
+    <button class="nav-btn" id="btn-next" onclick="changeEpisode(1)">次の話 →</button>
+  </nav>
+</div>
+
+<script src="manga-data.js"></script>
+<script>
+let currentEpIndex = 0;
+
+function buildEpisodeList() {
+  const list = document.getElementById("episode-list");
+  list.innerHTML = "";
+
+  MANGA.episodes.forEach((ep, i) => {
+    const card = document.createElement("div");
+    card.className = "episode-card";
+    card.onclick = () => showReader(i);
+    card.innerHTML = `
+      <div class="ep-number">${ep.id}</div>
+      <div class="ep-info">
+        <h3>${ep.title}</h3>
+        ${ep.subtitle ? `<p>${ep.subtitle}</p>` : ""}
+        <p style="margin-top:4px; font-size:12px; color:#666">${ep.pages.length}ページ</p>
+      </div>
+      <div class="ep-arrow">›</div>
+    `;
+    list.appendChild(card);
+  });
+
+  // 未公開プレースホルダー（最低3話分まで）
+  const placeholders = Math.max(0, 3 - MANGA.episodes.length);
+  for (let i = 0; i < placeholders; i++) {
+    const n = MANGA.episodes.length + i + 1;
+    const card = document.createElement("div");
+    card.className = "episode-card coming-soon";
+    card.innerHTML = `
+      <div class="ep-number">${n}</div>
+      <div class="ep-info">
+        <h3>第${n}話</h3>
+        <p>近日公開</p>
+      </div>
+      <div class="ep-arrow">›</div>
+    `;
+    list.appendChild(card);
+  }
+}
+
+function showTop() {
+  document.getElementById("view-top").style.display = "";
+  document.getElementById("view-reader").style.display = "none";
+  window.scrollTo(0, 0);
+}
+
+function showReader(epIndex) {
+  currentEpIndex = epIndex;
+  const ep = MANGA.episodes[epIndex];
+
+  document.getElementById("reader-ep-label").textContent = ep.title;
+  document.getElementById("reader-ep-sub").textContent = ep.subtitle || "";
+
+  // ページを生成
+  const container = document.getElementById("pages-container");
+  container.innerHTML = "";
+  ep.pages.forEach((src, i) => {
+    const div = document.createElement("div");
+    div.className = "manga-page";
+    const img = document.createElement("img");
+    img.src = src;
+    img.alt = `${ep.title} p.${i + 1}`;
+    img.loading = i < 3 ? "eager" : "lazy";
+    div.appendChild(img);
+    container.appendChild(div);
+  });
+
+  // ナビボタン
+  document.getElementById("btn-prev").classList.toggle("disabled", epIndex === 0);
+  document.getElementById("btn-next").classList.toggle("disabled", epIndex >= MANGA.episodes.length - 1);
+  document.getElementById("page-count").textContent = `${ep.pages.length}ページ`;
+
+  document.getElementById("view-top").style.display = "none";
+  document.getElementById("view-reader").style.display = "";
+  window.scrollTo(0, 0);
+  updateProgress();
+}
+
+function changeEpisode(dir) {
+  const next = currentEpIndex + dir;
+  if (next >= 0 && next < MANGA.episodes.length) showReader(next);
+}
+
+// スクロール進捗バー
+function updateProgress() {
+  const scrollTop = window.scrollY;
+  const docHeight = document.body.scrollHeight - window.innerHeight;
+  const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+  document.getElementById("progress-bar").style.width = pct + "%";
+}
+
+window.addEventListener("scroll", updateProgress, { passive: true });
+
+// 初期化
+buildEpisodeList();
+</script>
+</body>
+</html>
